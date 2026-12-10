@@ -7,8 +7,8 @@ info:
     **MK Accounting Solutions**. Las rutas protegidas requieren el encabezado
     `Authorization: Bearer <token>` obtenido en `/api/auth/login`.
 servers:
-  - url: http://localhost:3000
-    description: Desarrollo local
+  - url: /
+    description: Servidor actual
 tags:
   - name: Autenticación
 paths:

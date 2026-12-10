@@ -37,7 +37,8 @@ const plantilla = (nombre, enlace) => `<!DOCTYPE html>
 </body></html>`;
 
 const enviarCorreo = async (usuario, token) => {
-  const enlace = `${process.env.FRONTEND_URL || "http://localhost:5173"}/confirm/${token}`;
+  const urlFrontend = (process.env.FRONTEND_URL || "http://localhost:5173").split(",")[0].trim().replace(/\/$/, "");
+  const enlace = `${urlFrontend}/confirm/${token}`;
 
   const mensaje = {
     from: `"MK Accounting Solutions" <${process.env.EMAIL_USER || "no-reply@mkaccounting.com"}>`,
@@ -60,7 +61,7 @@ Si no solicitaste esta cuenta, ignora este mensaje.`,
   if (!correoConfigurado()) {
     correosEnviados.push({ ...mensaje, enlace, token });
     if (process.env.NODE_ENV !== "test") {
-      console.log(`[correo] EMAIL_USER / EMAIL_APP_PASSWORD no configurados. Enlace para ${usuario.correo}:\n  ${enlace}`);
+      console.log(`[correo] Correo no configurado (Brevo o Gmail). Enlace para ${usuario.correo}:\n  ${enlace}`);
     }
   }
 };

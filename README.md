@@ -68,6 +68,17 @@ npm test
 
 Ejecuta los 14 casos de prueba del módulo. También hay una colección de Postman en `docs/`.
 
+## Producción (todo gratis)
+
+| Parte | Servicio | Configuración |
+|---|---|---|
+| Base de datos | MongoDB Atlas | Cluster gratuito M0; en *Network Access* permitir `0.0.0.0/0` |
+| Backend | Vercel (proyecto 1) | Root Directory `backend` |
+| Frontend | Vercel (proyecto 2) | Root Directory `frontend` · Variable `VITE_API_URL=https://<backend>.vercel.app/api` |
+
+Variables del backend en Vercel: `MONGO_URI`, `JWT_SECRET`, `EMAIL_USER`, `EMAIL_APP_PASSWORD` y `FRONTEND_URL` (la URL del frontend).
+El backend se ejecuta como función serverless (`backend/api/index.js`) y envía los correos con Gmail.
+
 ## Tecnologías
 
 **Backend:** Node.js, Express, MongoDB (Mongoose), bcryptjs, JWT, Nodemailer, Zod.
