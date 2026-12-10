@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contienen claves): nunca se suben
+.env
+.env.*
+!.env.example
+
+# Compilados y datos locales
+dist/
+coverage/
+backend/.mongo-data/
+*.log
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Capturas de evidencias: van solo dentro del documento Word
+docs/evidencias/

@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "MK Accounting Solutions - Autenticación",
+    "description": "Casos de prueba del módulo de registro y autenticación. Ejecutar en orden. Antes de 'Activar cuenta', copia el token del enlace del correo (o de la consola del backend) en la variable tokenActivacion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "correo", "value": "prueba.mk@example.com" },
+    { "key": "password", "value": "Segura#2026" },
+    { "key": "tokenActivacion", "value": "" },
+    { "key": "jwt", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Registro con datos válidos",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana María\",\n  \"apellido\": \"Pérez Gómez\",\n  \"telefono\": \"0991234567\",\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\",\n  \"confirmarPassword\": \"{{password}}\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Cuenta creada (201)', () => pm.response.to.have.status(201));"] } }]
+    },
+    {
+      "name": "02 Registro con campos vacíos",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"\",\n  \"apellido\": \"\",\n  \"telefono\": \"\",\n  \"correo\": \"\",\n  \"password\": \"\",\n  \"confirmarPassword\": \"\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Registro rechazado (400)', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "03 Registro con correo duplicado",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana María\",\n  \"apellido\": \"Pérez Gómez\",\n  \"telefono\": \"0991234567\",\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\",\n  \"confirmarPassword\": \"{{password}}\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Registro rechazado (409)', () => pm.response.to.have.status(409));"] } }]
+    },
+    {
+      "name": "04 Registro con contraseña insegura",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Luis\",\n  \"apellido\": \"Torres\",\n  \"telefono\": \"0987654321\",\n  \"correo\": \"debil@example.com\",\n  \"password\": \"12345678\",\n  \"confirmarPassword\": \"12345678\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Registro rechazado (400)', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "05 Contraseñas que no coinciden",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Luis\",\n  \"apellido\": \"Torres\",\n  \"telefono\": \"0987654321\",\n  \"correo\": \"nocoincide@example.com\",\n  \"password\": \"Segura#2026\",\n  \"confirmarPassword\": \"Distinta#2026\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Registro rechazado (400)', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "07 Login sin activar la cuenta",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Acceso denegado (403)', () => pm.response.to.have.status(403));"] } }]
+    },
+    {
+      "name": "08 Activar cuenta con token válido",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/confirm/{{tokenActivacion}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Cuenta activada (200)', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "09 Activar con token inválido",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/confirm/token-invalido-123" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Activación rechazada (400)', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "10 Reutilizar el token de activación",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/confirm/{{tokenActivacion}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Activación rechazada (400)', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "11 Login con credenciales correctas",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Acceso permitido (200)', () => pm.response.to.have.status(200));",
+        "pm.collectionVariables.set('jwt', pm.response.json().token);"
+      ] } }]
+    },
+    {
+      "name": "12 Login con credenciales incorrectas",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"password\": \"Incorrecta#1\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Acceso denegado (401)', () => pm.response.to.have.status(401));"] } }]
+    },
+    {
+      "name": "Perfil con token (ruta protegida)",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{jwt}}" }], "url": "{{baseUrl}}/auth/perfil" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Acceso permitido (200)', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "13 Ruta protegida sin autenticación",
+      "request": { "method": "GET", "url": "{{baseUrl}}/auth/perfil" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Acceso denegado (401)', () => pm.response.to.have.status(401));"] } }]
+    },
+    {
+      "name": "14 Cerrar sesión",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{jwt}}" }], "url": "{{baseUrl}}/auth/logout" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Sesión finalizada (200)', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "14b Perfil con el token ya cerrado",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{jwt}}" }], "url": "{{baseUrl}}/auth/perfil" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Token invalidado (401)', () => pm.response.to.have.status(401));"] } }]
+    }
+  ]
+}
