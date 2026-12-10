@@ -6,7 +6,6 @@ const REPORTES = [
   { nombre: "Balance de comprobación", descripcion: "Sumas y saldos de todas las cuentas para verificar el cuadre." }
 ];
 
-// Módulo Reportes (se implementará en una próxima entrega)
 const Reportes = () => (
   <>
     <EncabezadoModulo

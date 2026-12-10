@@ -15,7 +15,6 @@ export const iniciarSesion = async (credenciales) => {
   return respuesta.data;
 };
 
-// El JWT lo agrega automáticamente el interceptor de api.js
 export const cerrarSesionServidor = async () => {
   const respuesta = await api.post("/auth/logout");
   return respuesta.data;

@@ -5,7 +5,6 @@ const HORAS_VALIDEZ = 24;
 export const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
 
-// Token aleatorio de 256 bits. En la base de datos se guarda solo su hash.
 export const generarTokenConfirmacion = () => {
   const token = crypto.randomBytes(32).toString("hex");
 

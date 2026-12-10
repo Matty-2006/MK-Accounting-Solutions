@@ -1,4 +1,3 @@
-// Punto de entrada en Vercel: cada petición llega a esta función.
 // La conexión a MongoDB se reutiliza mientras la función siga activa.
 import app from "../src/app.js";
 import conectarBD from "../src/config/database.js";

@@ -12,12 +12,10 @@ import { limitarLogin, limitarRegistro } from "../middlewares/limiteIntentosMidd
 
 const router = express.Router();
 
-// Rutas públicas
 router.post("/register", limitarRegistro, validarRegistro, registrarUsuario);
 router.post("/confirm/:token", confirmarCuenta);
 router.post("/login", limitarLogin, validarLogin, iniciarSesion);
 
-// Rutas protegidas (requieren JWT)
 router.post("/logout", verificarToken, cerrarSesion);
 router.get("/perfil", verificarToken, obtenerPerfil);
 

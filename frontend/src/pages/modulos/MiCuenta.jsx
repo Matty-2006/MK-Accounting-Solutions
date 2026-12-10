@@ -4,7 +4,6 @@ import Alerta from "../../components/Alerta";
 import { obtenerPerfil } from "../../services/authService";
 import { mensajeDeError } from "../../services/api";
 
-// Módulo de usuarios y acceso: datos de la cuenta autenticada (ruta protegida del backend)
 const MiCuenta = () => {
   const [perfil, setPerfil] = useState(null);
   const [error, setError] = useState("");

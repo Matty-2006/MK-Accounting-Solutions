@@ -1,4 +1,3 @@
-// Título de cada sección del Dashboard
 const EncabezadoModulo = ({ titulo, descripcion, disponible = false, children }) => (
   <header className="modulo-cabecera">
     <div>

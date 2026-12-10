@@ -4,7 +4,6 @@ import AuthLayout from "../layout/AuthLayout";
 import { confirmarCuenta } from "../services/authService";
 import { mensajeDeError } from "../services/api";
 
-// Página de activación: el usuario confirma su correo con el enlace recibido
 const Confirm = () => {
   const { token } = useParams();
   const [estado, setEstado] = useState("pendiente");

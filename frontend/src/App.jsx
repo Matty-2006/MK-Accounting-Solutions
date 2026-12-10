@@ -23,7 +23,6 @@ function App() {
         <Route path="check-email" element={<CheckEmail />} />
         <Route path="confirm/:token" element={<Confirm />} />
 
-        {/* Rutas protegidas: solo con sesión iniciada */}
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />}>
             <Route index element={<Panel />} />

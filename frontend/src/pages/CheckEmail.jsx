@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router";
 import AuthLayout from "../layout/AuthLayout";
 
-// Página de notificación: indica al usuario que revise su correo
 const CheckEmail = () => {
   const correo = useLocation().state?.correo;
 

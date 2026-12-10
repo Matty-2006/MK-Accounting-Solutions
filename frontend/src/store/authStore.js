@@ -1,8 +1,6 @@
 import { create } from "zustand";
 
-// Store global de autenticación.
-// El JWT se guarda SOLO en memoria (no en localStorage):
-// al recargar el navegador hay que iniciar sesión nuevamente.
+// El JWT solo vive en memoria (no en localStorage); al recargar hay que iniciar sesión.
 const useAuthStore = create((set) => ({
   usuario: null,
   token: null,

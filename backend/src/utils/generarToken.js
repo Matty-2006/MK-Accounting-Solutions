@@ -1,7 +1,6 @@
 import crypto from "node:crypto";
 import jwt from "jsonwebtoken";
 
-// JWT de sesión. El "jti" identifica al token para poder revocarlo al cerrar sesión.
 const generarToken = (usuario) => {
   return jwt.sign(
     {

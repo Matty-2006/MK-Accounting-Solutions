@@ -3,7 +3,6 @@ import { NavLink, Outlet, useNavigate } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { MODULOS } from "../data/modulos";
 
-// Estructura del área privada: barra superior, menú lateral con los módulos y contenido
 const Dashboard = () => {
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();

@@ -29,7 +29,6 @@ const Register = () => {
       const respuesta = await registrarUsuario(datos);
       navigate("/check-email", { state: { correo: respuesta.usuario.correo } });
     } catch (err) {
-      // Errores por campo que devuelve el backend
       const errores = err.response?.data?.errores;
       if (errores) {
         errores.forEach(({ campo, mensaje }) => setErrorCampo(campo, { message: mensaje }));

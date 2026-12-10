@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// Las mismas reglas que valida el backend (validación en ambos lados).
 const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$/;
 
 const texto = (mensaje) => z.string().trim().min(1, mensaje);

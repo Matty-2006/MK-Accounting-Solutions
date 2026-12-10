@@ -36,7 +36,7 @@ npm install
 
 ## 2. Configurar
 
-En `backend/`, copia `.env.example` como `.env` y completa:
+En `backend/`, crea un archivo llamado `.env` con estas variables:
 
 | Variable | Qué poner |
 |---|---|
@@ -45,7 +45,16 @@ En `backend/`, copia `.env.example` como `.env` y completa:
 | `EMAIL_USER` | Tu correo de Gmail |
 | `EMAIL_APP_PASSWORD` | La contraseña de aplicación de Gmail (16 letras, sin espacios) |
 
-En `frontend/`, copia `.env.example` como `.env` (no hay que cambiar nada).
+En `frontend/` no hace falta ningún archivo: por defecto usa `http://localhost:3000/api`.
+
+> Ejemplo de `backend/.env`:
+>
+> ```
+> MONGO_URI=mongodb://127.0.0.1:27017/mk_accounting
+> JWT_SECRET=pega_aqui_tu_clave
+> EMAIL_USER=tu_correo@gmail.com
+> EMAIL_APP_PASSWORD=tu_contraseña_de_aplicacion
+> ```
 
 > Si dejas vacío `EMAIL_APP_PASSWORD`, el enlace de activación aparece en la consola del backend.
 > El archivo `.env` **no se sube** a GitHub.

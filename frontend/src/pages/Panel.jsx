@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import useAuth from "../hooks/useAuth";
 import { MODULOS } from "../data/modulos";
 
-// Página de inicio del Dashboard: solo la ven los usuarios autenticados
 const Panel = () => {
   const { usuario } = useAuth();
   const modulos = MODULOS.filter((modulo) => !modulo.inicio);

@@ -2,7 +2,6 @@ import jwt from "jsonwebtoken";
 import Usuario from "../models/Usuario.js";
 import TokenRevocado from "../models/TokenRevocado.js";
 
-// Protege las rutas privadas: exige un JWT válido, no revocado y de una cuenta activa.
 const verificarToken = async (req, res, next) => {
   try {
     const authorization = req.headers.authorization;
@@ -19,7 +18,6 @@ const verificarToken = async (req, res, next) => {
       algorithms: ["HS256"]
     });
 
-    // Token cerrado con "Cerrar sesión"
     if (await TokenRevocado.exists({ jti: decoded.jti })) {
       return res.status(401).json({
         mensaje: "La sesión fue cerrada. Inicia sesión nuevamente."

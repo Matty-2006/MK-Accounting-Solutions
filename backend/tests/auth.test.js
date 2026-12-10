@@ -1,4 +1,3 @@
-// Casos de prueba 1 al 14 del enunciado. Ejecutar con: npm test
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { MongoMemoryServer } from "mongodb-memory-server";

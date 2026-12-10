@@ -1,4 +1,3 @@
-// Manejador final de errores: no expone detalles internos al cliente.
 const errorMiddleware = (error, req, res, next) => {
   if (error.type === "entity.parse.failed") {
     return res.status(400).json({

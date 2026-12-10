@@ -1,7 +1,6 @@
 import EncabezadoModulo from "../../components/EncabezadoModulo";
 import TablaVacia from "../../components/TablaVacia";
 
-// Grupos principales del plan de cuentas
 const GRUPOS = [
   { codigo: "1", nombre: "Activo", naturaleza: "Deudora" },
   { codigo: "2", nombre: "Pasivo", naturaleza: "Acreedora" },
@@ -10,7 +9,6 @@ const GRUPOS = [
   { codigo: "5", nombre: "Gastos", naturaleza: "Deudora" }
 ];
 
-// Módulo Plan de cuentas (se implementará en una próxima entrega)
 const PlanCuentas = () => (
   <>
     <EncabezadoModulo

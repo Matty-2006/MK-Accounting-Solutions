@@ -1,7 +1,6 @@
 import obtenerTransporter, { correoConfigurado } from "../config/email.js";
 import { HORAS_TOKEN_CONFIRMACION } from "./tokenConfirmacion.js";
 
-// Correos generados sin SMTP (desarrollo y pruebas automáticas)
 export const correosEnviados = [];
 
 const escapar = (texto) =>

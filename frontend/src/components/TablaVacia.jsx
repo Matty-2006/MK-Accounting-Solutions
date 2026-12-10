@@ -1,4 +1,3 @@
-// Tabla con sus columnas definidas y un mensaje mientras no haya registros
 const TablaVacia = ({ columnas, mensaje = "Todavía no hay registros." }) => (
   <div className="tabla-contenedor">
     <table className="tabla">

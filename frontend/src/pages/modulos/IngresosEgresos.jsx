@@ -2,7 +2,6 @@ import { useState } from "react";
 import EncabezadoModulo from "../../components/EncabezadoModulo";
 import TablaVacia from "../../components/TablaVacia";
 
-// Módulo Ingresos y egresos (se implementará en una próxima entrega)
 const IngresosEgresos = () => {
   const [pestana, setPestana] = useState("ingresos");
 

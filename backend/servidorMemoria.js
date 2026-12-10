@@ -1,5 +1,3 @@
-// Inicia la API con un MongoDB embebido (sirve si no tienes MongoDB instalado).
-// Los datos se guardan en backend/.mongo-data y se conservan entre reinicios.
 import "dotenv/config";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";

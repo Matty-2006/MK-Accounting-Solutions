@@ -1,7 +1,6 @@
 import EncabezadoModulo from "../../components/EncabezadoModulo";
 import TablaVacia from "../../components/TablaVacia";
 
-// Módulo Asientos contables (se implementará en una próxima entrega)
 const Asientos = () => (
   <>
     <EncabezadoModulo

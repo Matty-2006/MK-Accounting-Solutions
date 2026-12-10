@@ -4,7 +4,6 @@ import generarToken from "../utils/generarToken.js";
 import enviarCorreo from "../utils/enviarCorreo.js";
 import { generarTokenConfirmacion, hashToken } from "../utils/tokenConfirmacion.js";
 
-// Datos del usuario que se pueden devolver al cliente (sin contraseña ni tokens)
 const datosPublicos = (usuario) => ({
   id: usuario._id,
   nombre: usuario.nombre,
@@ -16,10 +15,8 @@ const datosPublicos = (usuario) => ({
   ultimoAcceso: usuario.ultimoAcceso
 });
 
-// POST /api/auth/register
 const registrarUsuario = async (req, res) => {
   try {
-    // Los datos ya vienen validados y limpios por validarRegistro
     const { nombre, apellido, telefono, correo, password } = req.body;
 
     const existeUsuario = await Usuario.findOne({ correo });
@@ -82,7 +79,6 @@ const registrarUsuario = async (req, res) => {
   }
 };
 
-// POST /api/auth/confirm/:token
 const confirmarCuenta = async (req, res) => {
   try {
     const { token } = req.params;
@@ -111,7 +107,6 @@ const confirmarCuenta = async (req, res) => {
 
     usuario.estado = "activo";
     usuario.confirmadoEn = new Date();
-    // El token se invalida para que no pueda reutilizarse
     usuario.tokenConfirmacion = undefined;
     usuario.tokenConfirmacionExpira = undefined;
     await usuario.save();
@@ -128,7 +123,6 @@ const confirmarCuenta = async (req, res) => {
   }
 };
 
-// POST /api/auth/login
 const iniciarSesion = async (req, res) => {
   try {
     const { correo, password } = req.body;
@@ -165,12 +159,10 @@ const iniciarSesion = async (req, res) => {
   }
 };
 
-// POST /api/auth/logout
 const cerrarSesion = async (req, res) => {
   try {
     const { jti, exp } = req.token;
 
-    // El JWT queda revocado hasta su vencimiento
     await TokenRevocado.updateOne(
       { jti },
       { jti, expiraEn: new Date(exp * 1000) },
@@ -189,7 +181,6 @@ const cerrarSesion = async (req, res) => {
   }
 };
 
-// GET /api/auth/perfil
 const obtenerPerfil = async (req, res) => {
   res.status(200).json({
     mensaje: "Perfil obtenido correctamente",

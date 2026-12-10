@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-// Conexión a MongoDB con la cadena del archivo .env
 const conectarBD = async (uri = process.env.MONGO_URI) => {
   try {
     await mongoose.connect(uri);

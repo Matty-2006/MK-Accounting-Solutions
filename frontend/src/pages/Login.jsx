@@ -25,7 +25,6 @@ const Login = () => {
     setError("");
     try {
       await login(correo, password);
-      // Vuelve a la ruta que el usuario quería abrir antes de iniciar sesión
       navigate(location.state?.from || "/dashboard", { replace: true });
     } catch (err) {
       setError(mensajeDeError(err));

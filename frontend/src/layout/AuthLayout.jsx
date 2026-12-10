@@ -20,7 +20,6 @@ const CARACTERISTICAS = [
   }
 ];
 
-// Diseño común de las pantallas de acceso: panel de marca a la izquierda y formulario a la derecha.
 const AuthLayout = ({ children }) => {
   return (
     <div className="auth">

@@ -1,4 +1,3 @@
-// Punto de entrada: carga las variables de entorno, conecta MongoDB e inicia el servidor.
 import "dotenv/config";
 import app from "./src/app.js";
 import conectarBD from "./src/config/database.js";

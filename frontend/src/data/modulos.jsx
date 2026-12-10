@@ -1,5 +1,3 @@
-// Módulos del sistema contable. Cada uno tiene su propia sección (ruta) dentro del Dashboard.
-// En esta entrega solo funciona "Usuarios y acceso"; los demás quedan preparados para las siguientes.
 
 const icono = (trazos) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">{trazos}</svg>

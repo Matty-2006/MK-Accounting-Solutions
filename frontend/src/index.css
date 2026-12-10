@@ -22,7 +22,6 @@ a { color: var(--azul); font-weight: 600; text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3 { color: var(--marino); margin: 0; }
 
-/* ---------- Pantallas de acceso ---------- */
 .auth { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; min-height: 100vh; }
 
 .auth__marca {
@@ -71,7 +70,6 @@ h1, h2, h3 { color: var(--marino); margin: 0; }
 .tarjeta--centro p { line-height: 1.55; }
 .tarjeta--centro .boton { margin-top: 12px; }
 
-/* ---------- Formularios ---------- */
 form { display: grid; gap: 14px; }
 .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -160,7 +158,6 @@ form { display: grid; gap: 14px; }
 }
 @keyframes girar { to { transform: rotate(360deg); } }
 
-/* ---------- Dashboard ---------- */
 .panel__barra {
   display: flex;
   justify-content: space-between;
@@ -226,12 +223,9 @@ form { display: grid; gap: 14px; }
   .panel__nombre { display: none; }
 }
 
-/* El círculo decorativo queda detrás del contenido de la marca. */
 .auth__marca > * { position: relative; z-index: 1; }
 .auth__marca::after { z-index: 0; }
 
-/* Fondo del área del formulario (login, registro, notificación y activación).
-   Imagen: frontend/public/fondo-auth.jpeg. Si no existe, queda el degradado. */
 .auth__contenido {
   background:
     linear-gradient(rgba(243, 246, 251, 0.15), rgba(243, 246, 251, 0.15)),
@@ -245,7 +239,6 @@ form { display: grid; gap: 14px; }
   box-shadow: 0 20px 50px rgba(11, 26, 58, 0.22);
 }
 
-/* ---------- Estilo del área de acceso (fondo, logo grande, iconos) ---------- */
 .auth__contenido {
   position: relative;
   overflow: hidden;
@@ -256,7 +249,7 @@ form { display: grid; gap: 14px; }
     radial-gradient(circle at 85% 30%, rgba(90, 162, 240, 0.25), transparent 40%),
     linear-gradient(160deg, #f7f9fd 0%, #e3edfa 100%);
 }
-/* Ondas azules de las esquinas (se ven aunque no exista la imagen de fondo). */
+
 .auth__contenido::before,
 .auth__contenido::after {
   content: '';
@@ -314,11 +307,9 @@ form { display: grid; gap: 14px; }
   .auth__logo-grande { display: none; }
 }
 
-/* La imagen de fondo ya trae sus propias ondas: se ocultan las de CSS. */
 .auth__contenido::before,
 .auth__contenido::after { content: none; }
 
-/* ---------- Todo visible sin hacer scroll (pantallas de escritorio) ---------- */
 @media (min-width: 861px) {
   .auth { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
 
@@ -344,7 +335,6 @@ form { display: grid; gap: 14px; }
   .requisitos { margin: 0; }
 }
 
-/* ---------- Dashboard con menú lateral y módulos ---------- */
 .panel { min-height: 100vh; display: flex; flex-direction: column; }
 .panel__barra { position: sticky; top: 0; z-index: 5; }
 .panel__cuerpo { flex: 1; display: grid; grid-template-columns: 250px 1fr; }
@@ -378,14 +368,12 @@ form { display: grid; gap: 14px; }
 .menu__texto { flex: 1; }
 .menu__pronto { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); color: #9fb6dc; }
 
-/* Tarjetas de módulos como enlaces */
 a.modulo { display: block; color: inherit; font-weight: 400; transition: transform 0.15s, box-shadow 0.15s; }
 a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11, 26, 58, 0.1); }
 .modulo__icono { display: grid; place-items: center; width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: var(--azul-claro); color: var(--azul); margin-bottom: 12px; }
 .modulo--pronto .modulo__icono { background: var(--fondo); color: var(--gris); }
 .reporte__boton { margin-top: 14px; }
 
-/* Cabecera de cada módulo */
 .modulo-cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .modulo-cabecera h1 { font-size: 26px; margin-top: 8px; }
 .modulo-cabecera p { margin: 6px 0 0; color: var(--gris); }
@@ -393,20 +381,17 @@ a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow:
 .etiqueta--ok { background: #e3f5ee; color: var(--verde); }
 .boton:disabled:not(.boton--borde) { cursor: not-allowed; }
 
-/* Tablas */
 .tabla-contenedor { background: #fff; border: 1px solid var(--borde); border-radius: 12px; overflow-x: auto; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabla th { text-align: left; padding: 12px 16px; background: var(--fondo); color: var(--gris); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--borde); }
 .tabla td { padding: 12px 16px; border-bottom: 1px solid var(--borde); }
 .tabla__vacia { text-align: center; color: var(--gris); padding: 44px 16px !important; }
 
-/* Plan de cuentas: grupos */
 .grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .grupo { display: grid; gap: 2px; background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; }
 .grupo__codigo { font-size: 22px; font-weight: 800; color: var(--azul); }
 .grupo small { color: var(--gris); }
 
-/* Ingresos y egresos */
 .resumen { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .resumen__item { display: grid; gap: 4px; background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 16px 18px; }
 .resumen__item small { color: var(--gris); }
@@ -428,7 +413,6 @@ a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow:
 .menu__texto { white-space: nowrap; }
 @media (max-width: 860px) { .panel__cuerpo { grid-template-columns: 1fr; } }
 
-/* ---------- Panel de marca (izquierda) ---------- */
 .auth__marca {
   align-items: center;
   text-align: center;
@@ -437,7 +421,7 @@ a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow:
     radial-gradient(circle at 100% 100%, rgba(90, 162, 240, 0.18), transparent 40%),
     linear-gradient(160deg, #0a1633 0%, var(--marino) 45%, #102a63 100%);
 }
-/* Cuadrícula sutil de fondo */
+
 .auth__marca::before {
   content: '';
   position: absolute;
@@ -449,7 +433,7 @@ a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow:
   mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%);
   pointer-events: none;
 }
-/* Anillos decorativos más discretos */
+
 .auth__marca::after {
   right: -180px;
   bottom: -200px;
@@ -503,7 +487,6 @@ a.modulo:hover { text-decoration: none; transform: translateY(-2px); box-shadow:
   .marca__lista, .marca__pie { display: none; }
 }
 
-/* Características: fila de tres columnas, sin tarjetas */
 .marca__lista {
   grid-template-columns: repeat(3, 1fr);
   gap: 0;

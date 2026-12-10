@@ -39,7 +39,6 @@ const usuarioSchema = new mongoose.Schema(
       enum: ["administrador", "contador"],
       default: "contador"
     },
-    // La cuenta queda pendiente hasta que el usuario confirma su correo
     estado: {
       type: String,
       enum: ["pendiente", "activo"],
@@ -63,7 +62,6 @@ const usuarioSchema = new mongoose.Schema(
   }
 );
 
-// Cifrar la contraseña antes de guardar
 usuarioSchema.pre("save", async function () {
   if (!this.isModified("password")) {
     return;
@@ -71,7 +69,6 @@ usuarioSchema.pre("save", async function () {
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-// Comparar contraseña
 usuarioSchema.methods.compararPassword = async function (password) {
   return await bcrypt.compare(password, this.password);
 };

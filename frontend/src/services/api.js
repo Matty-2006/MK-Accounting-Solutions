@@ -5,7 +5,6 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api"
 });
 
-// Interceptor de solicitudes: agrega el JWT a las rutas privadas
 api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token;
 
@@ -21,7 +20,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor de respuestas: si el backend rechaza el JWT, se cierra la sesión
 api.interceptors.response.use(
   (respuesta) => respuesta,
   (error) => {

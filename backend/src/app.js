@@ -18,15 +18,12 @@ app.disable("x-powered-by");
 // En producción (Vercel) la app corre detrás de un proxy: necesario para el límite de intentos por IP
 app.set("trust proxy", 1);
 
-// Documentación de la API (Swagger)
 app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(documentacion, {
   customSiteTitle: "MK Accounting Solutions - API"
 }));
 
-// Cabeceras de seguridad
 app.use(helmet());
 
-// FRONTEND_URL puede tener varias direcciones separadas por coma
 const origenesPermitidos = (process.env.FRONTEND_URL || "http://localhost:5173")
   .split(",")
   .map((url) => url.trim().replace(/\/$/, ""));
@@ -35,7 +32,6 @@ app.use(cors({
   origin: origenesPermitidos
 }));
 
-// Limita el tamaño del cuerpo de las peticiones
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req, res) => {

@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-// Validación estricta de las entradas de registro e inicio de sesión (Zod).
-// Las mismas reglas se aplican en el frontend.
-
 const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$/;
 
 const texto = (mensaje) =>
@@ -13,7 +10,6 @@ const correo = texto("El correo electrónico es obligatorio")
   .toLowerCase()
   .pipe(z.email("El correo electrónico no es válido"));
 
-// Política de contraseñas: 8 a 64 caracteres, mayúscula, minúscula, número y símbolo
 const password = z
   .string({ error: "La contraseña es obligatoria" })
   .min(8, "La contraseña debe tener al menos 8 caracteres")
@@ -52,8 +48,6 @@ const esquemaLogin = z.object({
     .max(64, "La contraseña no es válida")
 });
 
-// Crea un middleware que valida req.body. Solo deja pasar los campos permitidos
-// (el rol u otros campos enviados por el cliente se descartan).
 const validar = (esquema) => (req, res, next) => {
   const resultado = esquema.safeParse(req.body ?? {});
 
