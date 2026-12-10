@@ -7,6 +7,17 @@ Proyecto integrador de **Desarrollo de Aplicaciones Web** – ESFOT, EPN (2026-B
 
 Esta entrega incluye el **módulo de usuarios**: registro, activación de la cuenta por correo, inicio y cierre de sesión, y un dashboard protegido.
 
+## Probar en producción
+
+| | Dirección |
+|---|---|
+| **Sistema (frontend)** | https://mk-accounting.vercel.app |
+| API (backend) | https://mk-accounting-api.vercel.app |
+| Documentación de la API (Swagger) | https://mk-accounting-api.vercel.app/api/docs |
+
+Para probarlo: abrir el sistema, ir a **Crear cuenta**, registrarse con un correo real, abrir el enlace del correo de bienvenida para activar la cuenta e iniciar sesión.
+La primera petición después de un rato sin uso puede tardar unos segundos extra (plan gratuito).
+
 ## ¿Qué necesito?
 
 - [Node.js](https://nodejs.org) 22 o superior
@@ -74,7 +85,7 @@ Ejecuta los 14 casos de prueba del módulo. También hay una colección de Postm
 |---|---|---|
 | Base de datos | MongoDB Atlas | Cluster gratuito M0; en *Network Access* permitir `0.0.0.0/0` |
 | Backend | Vercel (proyecto 1) | Root Directory `backend` |
-| Frontend | Vercel (proyecto 2) | Root Directory `frontend` · Variable `VITE_API_URL=https://<backend>.vercel.app/api` |
+| Frontend | Vercel (proyecto 2) | Root Directory `frontend` · Variable `VITE_API_URL=https://mk-accounting-api.vercel.app/api` |
 
 Variables del backend en Vercel: `MONGO_URI`, `JWT_SECRET`, `EMAIL_USER`, `EMAIL_APP_PASSWORD` y `FRONTEND_URL` (la URL del frontend).
 El backend se ejecuta como función serverless (`backend/api/index.js`) y envía los correos con Gmail.
